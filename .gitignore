@@ -1,0 +1,6 @@
+.*
+
+# exclusions
+!.gitignore
+
+test.ts
