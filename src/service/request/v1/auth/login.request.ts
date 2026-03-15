@@ -36,8 +36,12 @@ export const loginRequest = Router.post<ExtendedContextVariables>("/login")
         }
 
         const createSessionResult = await safeFetch<CreateSessionResult>(
-            fetch(`${SERVICE_CONFIG.servicesEntrypoints.SESSION_SERVICE}/v1/create`, {
-                headers: buildAuthHeaders(getTokenResult.value),
+            fetch(`${SERVICE_CONFIG.servicesEntrypoints.SESSION_SERVICE}/v1/session/create`, {
+				headers: {
+					...buildAuthHeaders(getTokenResult.value),
+					'Content-Type': 'application/json' 
+				},
+				method: "POST",
                 body: JSON.stringify({
                     email,
                     password,

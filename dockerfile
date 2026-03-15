@@ -14,7 +14,7 @@ RUN chmod +x ./wait-for.sh
 RUN deno cache index.ts
 
 # Exponer puerto que usa el servicio (ajustar si es necesario)
-EXPOSE 3002
+EXPOSE 3003
 
 # CMD limpio usando un solo wait-for.sh para todos los servicios
-CMD ["./wait-for.sh", "postgres:5432", "kafka:9092", "--", "deno", "run", "--allow-all", "--unstable-kv", "index.ts"]
+CMD ["deno", "run", "--allow-all", "--unstable-kv", "index.ts"]

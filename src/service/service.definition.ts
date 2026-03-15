@@ -7,6 +7,7 @@ export interface JWTPayload extends Payload {
 export interface ServiceConfig {
     servicesEntrypoints: ServicesEntrypoints;
     authConfig: ServiceAuthConfig;
+	networkConfig: NetworkConfig;
 }
 
 export interface ServicesEntrypoints {
@@ -18,4 +19,8 @@ export interface ServiceAuthConfig {
     SERVICE_AUTH_USER_ID: string;
     SERVICE_AUTH_ROLE: string;
     SERVICE_AUTH_PUBLIC_KEY: string;
+}
+
+export interface NetworkConfig {
+	PORT: string
 }

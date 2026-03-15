@@ -3,7 +3,9 @@ import { createServer } from "@juannpz/deno-service-tools";
 import { initManager } from "./manager/init.ts";
 import { SERVICE_CONFIG } from "./service.config.ts";
 
-const server = createServer<ExtendedContextVariables>();
+const server = createServer<ExtendedContextVariables>({
+    port: parseInt(SERVICE_CONFIG.networkConfig.PORT),
+});
 
 export async function init() {
     await initManager(SERVICE_CONFIG);

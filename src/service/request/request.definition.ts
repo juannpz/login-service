@@ -1,6 +1,6 @@
 import { ContextVariables, ServerBuilder } from "@juannpz/deno-service-tools";
-import { loginRequest } from "./v1/login/login.request.ts";
 import { ServiceConfig } from "../service.definition.ts";
+import { loginRequest } from "./v1/auth/login.request.ts";
 
 export interface ExtendedContextVariables extends ContextVariables {
     userId: number;
@@ -10,16 +10,16 @@ export function addRequest(
     server: ServerBuilder<ExtendedContextVariables>,
     _config: ServiceConfig,
 ) {
-    addUserRequest(server);
+    addLoginRequest(server);
 }
 
-const userRequest = [loginRequest];
+const authRequest = [loginRequest];
 
-function addUserRequest(
+function addLoginRequest(
     server: ServerBuilder<ExtendedContextVariables>,
 ) {
     server.group("/v1", (app) => {
-        userRequest.forEach((request) => {
+        authRequest.forEach((request) => {
             request.register(app);
         });
     });
